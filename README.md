@@ -93,6 +93,12 @@ Niri Spatial is an experimental, actively developed compositor. The Plane model 
 
 The project retains the Niri foundation's support for multi-monitor layouts, mixed DPI, fractional scaling, floating windows, Xwayland, common wlroots protocols, tablets, touchpads, and touchscreens. Niri itself is not a complete desktop environment: a bar, launcher, notification daemon, lock screen, wallpaper tool, and portal implementation are typically provided separately.
 
+## Upstream project and credits
+
+Niri Spatial is built on [Niri](https://github.com/niri-wm/niri), created by **Ivan Molodetskikh (YaLTeR)**. The compositor architecture, rendering pipeline, Wayland protocol support, and parts of the documentation originate from the upstream project. Existing copyright and license notices are retained.
+
+Niri Spatial is independently maintained by the `niri-spatial` organization. It is not an official Niri release and is not endorsed by the upstream project.
+
 ## Niri foundation media
 
 These resources cover the upstream Niri compositor and its development. They are not demonstrations of Niri Spatial's Plane interface.
@@ -135,6 +141,11 @@ Here are some other projects which implement a similar workflow:
 ## Community
 
 For questions about the inherited Niri foundation, the upstream community is available on [Matrix](https://matrix.to/#/#niri:matrix.org) and [Discord](https://discord.gg/vT8Sfjy7sx). These are upstream Niri community spaces, not dedicated Niri Spatial support channels. For Plane-specific bugs and requests, use this repository's [Issues](https://github.com/niri-spatial/niri/issues).
+
+## License
+
+Niri Spatial is licensed under **GPL-3.0-or-later**. See [LICENSE](LICENSE) for the full license text. Copyright and license notices from the upstream Niri project and other contributors must be preserved.
+
 
 [PaperWM]: https://github.com/paperwm/PaperWM
 [waybar]: https://github.com/Alexays/Waybar
