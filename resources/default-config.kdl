@@ -456,7 +456,7 @@ binds {
     // Mod+Shift+Ctrl+Left  { move-workspace-to-monitor-left; }
     // ...
 
-    // Switch between depth planes (the Z axis). New planes are created at either edge.
+    // Switch between depth planes (the Z axis). One empty boundary plane is kept at each end.
     Mod+U              { focus-plane-backward; }
     Mod+I              { focus-plane-forward; }
 
