@@ -1,45 +1,39 @@
 ---
 name: Bug report
-about: Report a bug or a crash
-title: ''
+about: Report a bug specific to Niri Spatial
+title: "[Bug]: "
 labels: bug
 assignees: ''
-
 ---
 
-<!-- Please describe the issue here at the top, then fill in the system information below. -->
+### What happened?
 
-<!-- Attaching your full niri config can help diagnose the problem. -->
-<details><summary>Config</summary>
+Describe the problem and what you expected to happen.
+
+### Steps to reproduce
+
+1.
+2.
+3.
+
+### Spatial workspace details
+
+- Plane navigation involved:
+- Selected vertical workspace before/after:
+- Does this reproduce on upstream Niri without Niri Spatial changes? (Yes / No / Not tested):
+
+### System information
+
+- Niri Spatial commit or version:
+- Distribution and version:
+- GPU:
+- CPU:
+- Monitor setup:
+
+### Configuration and logs
+
+Paste the relevant part of your KDL configuration and relevant logs. Remove private information before posting.
 
 ```kdl
-insert config here
+# Relevant configuration
 ```
-
-</details> 
-
-<!--
-If you have a problem with a specific app, please verify that it is running on Wayland, rather than X11. An easy way is to run xeyes and mouse over the app: xeyes will be able to "see" only X11 windows.
-
-You can also check what process the window PID belongs to:
-
-$ readlink /proc/$(niri msg --json pick-window | jq .pid)/exe
-
-If this points to xwayland-satellite, then it's an X11 window.
-
-Please report issues with X11 apps to xwayland-satellite instead of niri: https://github.com/Supreeeme/xwayland-satellite/issues
--->
-
-### System Information
-
-<!-- Paste the output of `niri -V`, e.g. niri 25.02 (b94a5db) -->
-* niri version: 
-
-<!-- Write your distribution, e.g. Fedora 40 Silverblue -->
-* Distro: 
-
-<!-- Write your GPU vendor and model, e.g. AMD RX 6700M -->
-* GPU: 
-
-<!-- Write your CPU vendor and model, e.g. AMD Ryzen 7 6800H -->
-* CPU:
