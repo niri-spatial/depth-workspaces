@@ -3,14 +3,14 @@
 
 <p align="center">
     <a href="https://matrix.to/#/#niri:matrix.org"><img alt="Upstream Niri Matrix" src="https://img.shields.io/badge/chat-upstream%20Matrix-blue?logo=matrix"></a>
-    <a href="https://github.com/niri-spatial/niri/blob/feature/spatial-workspaces/LICENSE"><img alt="GitHub License" src="https://img.shields.io/github/license/niri-spatial/niri"></a>
-    <a href="https://github.com/niri-spatial/niri/releases"><img alt="GitHub Releases" src="https://img.shields.io/github/v/release/niri-spatial/niri?logo=github"></a>
+    <a href="https://github.com/niri-spatial/depth-workspaces/blob/main/LICENSE"><img alt="GitHub License" src="https://img.shields.io/github/license/niri-spatial/depth-workspaces"></a>
+    <a href="https://github.com/niri-spatial/depth-workspaces/releases"><img alt="GitHub Releases" src="https://img.shields.io/github/v/release/niri-spatial/depth-workspaces?logo=github"></a>
 </p>
 
 <p align="center">
     <a href="https://niri-wm.github.io/niri/Getting-Started.html">Niri setup guide</a> |
     <a href="https://niri-wm.github.io/niri/Configuration%3A-Introduction.html">Configuration</a> |
-    <a href="https://github.com/niri-spatial/niri/issues">Issues</a> |
+    <a href="https://github.com/niri-spatial/depth-workspaces/issues">Issues</a> |
     <a href="https://github.com/niri-wm/niri">Upstream Niri</a>
 </p>
 
@@ -117,7 +117,7 @@ An overview and introduction to the upstream Niri compositor.
 
 ## Contributing
 
-Bug reports and feature proposals specific to Planes, Z-axis navigation, workspace alignment, or Niri Spatial regressions belong in this repository's [Issues](https://github.com/niri-spatial/niri/issues). For problems that also occur in upstream Niri without the spatial changes, check the [upstream issue tracker](https://github.com/niri-wm/niri/issues).
+Bug reports and feature proposals specific to Planes, Z-axis navigation, workspace alignment, or Niri Spatial regressions belong in this repository's [Issues](https://github.com/niri-spatial/depth-workspaces/issues). For problems that also occur in upstream Niri without the spatial changes, check the [upstream issue tracker](https://github.com/niri-wm/niri/issues).
 
 Code contributions should include focused changes, regression tests where practical, and a description of how the change was tested. See [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow.
 
@@ -140,7 +140,7 @@ Here are some other projects which implement a similar workflow:
 
 ## Community
 
-For questions about the inherited Niri foundation, the upstream community is available on [Matrix](https://matrix.to/#/#niri:matrix.org) and [Discord](https://discord.gg/vT8Sfjy7sx). These are upstream Niri community spaces, not dedicated Niri Spatial support channels. For Plane-specific bugs and requests, use this repository's [Issues](https://github.com/niri-spatial/niri/issues).
+For questions about the inherited Niri foundation, the upstream community is available on [Matrix](https://matrix.to/#/#niri:matrix.org) and [Discord](https://discord.gg/vT8Sfjy7sx). These are upstream Niri community spaces, not dedicated Niri Spatial support channels. For Plane-specific bugs and requests, use this repository's [Issues](https://github.com/niri-spatial/depth-workspaces/issues).
 
 ## License
 
