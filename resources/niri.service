@@ -1,5 +1,5 @@
 [Unit]
-Description=A scrollable-tiling Wayland compositor
+Description=Niri Spatial Wayland compositor session
 BindsTo=graphical-session.target
 Before=graphical-session.target
 Wants=graphical-session-pre.target
