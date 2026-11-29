@@ -11,7 +11,7 @@ description = "A spatially extended scrollable-tiling Wayland compositor"
 authors = ["Ivan Molodetskikh <yalterz@gmail.com>"]
 license = "GPL-3.0-or-later"
 edition = "2021"
-repository = "https://github.com/niri-spatial/niri"
+repository = "https://github.com/niri-spatial/depth-workspaces"
 rust-version = "1.85"
 
 [workspace.dependencies]
