@@ -1,6 +1,6 @@
 [Desktop Entry]
-Name=Niri
-Comment=A scrollable-tiling Wayland compositor
+Name=Niri Spatial
+Comment=A spatially extended scrollable-tiling Wayland compositor
 Exec=niri-session
 Type=Application
 DesktopNames=niri
