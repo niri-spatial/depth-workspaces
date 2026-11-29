@@ -2,8 +2,6 @@
 name: Feature request
 about: Suggest an improvement to Niri Spatial or the Plane model
 title: "[Feature]: "
-labels: ''
-assignees: ''
 ---
 
 ### What problem should this solve?
