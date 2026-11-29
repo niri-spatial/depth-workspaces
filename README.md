@@ -1,18 +1,28 @@
-<h1 align="center"><img alt="niri" src="https://github.com/user-attachments/assets/07d05cd0-d5dc-4a28-9a35-51bae8f119a0"></h1>
-<p align="center">A scrollable-tiling Wayland compositor.</p>
+<h1 align="center">Niri Spatial</h1>
+<p align="center">Depth-oriented workspaces for the niri Wayland compositor.</p>
+
 <p align="center">
-    <a href="https://matrix.to/#/#niri:matrix.org"><img alt="Matrix" src="https://img.shields.io/badge/matrix-%23niri-blue?logo=matrix"></a>
-    <a href="https://github.com/niri-wm/niri/blob/main/LICENSE"><img alt="GitHub License" src="https://img.shields.io/github/license/niri-wm/niri"></a>
-    <a href="https://github.com/niri-wm/niri/releases"><img alt="GitHub Release" src="https://img.shields.io/github/v/release/niri-wm/niri?logo=github"></a>
+    <a href="https://matrix.to/#/#niri:matrix.org"><img alt="Upstream Niri Matrix" src="https://img.shields.io/badge/chat-upstream%20Matrix-blue?logo=matrix"></a>
+    <a href="https://github.com/niri-spatial/niri/blob/feature/spatial-workspaces/LICENSE"><img alt="GitHub License" src="https://img.shields.io/github/license/niri-spatial/niri"></a>
+    <a href="https://github.com/niri-spatial/niri/releases"><img alt="GitHub Releases" src="https://img.shields.io/github/v/release/niri-spatial/niri?logo=github"></a>
 </p>
 
 <p align="center">
-    <a href="https://niri-wm.github.io/niri/Getting-Started.html">Getting Started</a> | <a href="https://niri-wm.github.io/niri/Configuration%3A-Introduction.html">Configuration</a> | <a href="https://github.com/niri-wm/niri/discussions/325">Setup&nbsp;Showcase</a>
+    <a href="https://niri-wm.github.io/niri/Getting-Started.html">Niri setup guide</a> |
+    <a href="https://niri-wm.github.io/niri/Configuration%3A-Introduction.html">Configuration</a> |
+    <a href="https://github.com/niri-spatial/niri/issues">Issues</a> |
+    <a href="https://github.com/niri-wm/niri">Upstream Niri</a>
 </p>
 
-<img width="1280" height="720" alt="niri with a few windows open" src="https://github.com/user-attachments/assets/dea5909e-1859-4aaa-9d88-d37f9663e00b" />
+<p align="center">The screenshot below shows the upstream Niri foundation, not the Plane interface.</p>
+
+<img width="1280" height="720" alt="Upstream niri compositor with a few windows open" src="https://github.com/user-attachments/assets/dea5909e-1859-4aaa-9d88-d37f9663e00b" />
 
 ## About
+
+**Niri Spatial** is an independently maintained compositor derived from [niri](https://github.com/niri-wm/niri). It keeps Niri's scrollable-tiling Wayland foundation and adds depth-oriented **Planes**, creating a third spatial dimension for organizing workspaces.
+
+Niri Spatial is not an official Niri release and is maintained separately by the `niri-spatial` organization. The upstream compositor, its documentation, and its community remain credited below.
 
 Windows are arranged in columns on an infinite strip going to the right.
 Opening a new window never causes existing windows to resize.
@@ -26,7 +36,7 @@ Every monitor has an independent set of workspaces, and there's always one empty
 The workspace arrangement is preserved across disconnecting and connecting monitors where it makes sense.
 When a monitor disconnects, its workspaces will move to another monitor, but upon reconnection they will move back to the original monitor.
 
-## Features
+## Niri foundation features
 
 - Built from the ground up for scrollable tiling
 - [Dynamic workspaces](https://niri-wm.github.io/niri/Workspaces.html) like in GNOME
@@ -44,92 +54,70 @@ When a monitor disconnects, its workspaces will move to another monitor, but upo
 - Live-reloading config
 - Works with [screen readers](https://niri-wm.github.io/niri/Accessibility.html)
 
-## Spatial Workspaces (Development Fork)
+## Spatial Workspaces
 
-This development fork adds depth-oriented **Planes** on top of niri's existing per-monitor workspace model. Each Plane owns its own vertical workspace contents, while all Planes on one monitor share the same active vertical workspace index. Switching depth therefore preserves the user's Y position; a Plane that does not yet contain the selected row receives empty workspaces up to that index as alignment padding. Each depth edge keeps at most one empty boundary Plane: moving past an occupied edge creates a new empty Plane, while moving past an unused empty boundary does not accumulate more blank Planes. A Plane becomes eligible for another boundary Plane once it contains a window or a named workspace. The active Plane is shown one at a time; Plane navigation also works while the Overview is open.
+The central addition is a Z-depth layer called a **Plane**. Each monitor has its own Plane sequence, and each Plane contains its own vertical workspace sequence. Windows continue to use Niri's horizontal scrollable columns within a workspace.
 
-### Validation status
+- **Z-axis navigation:** move to the previous Plane with `Mod+U` and the next Plane with `Mod+I`.
+- **Shared Y position:** all Planes on the same monitor share the active vertical workspace index. Moving in depth keeps the selected row aligned; missing rows are filled with empty workspaces.
+- **Bounded Plane growth:** the sequence keeps an empty boundary Plane at each end. Filling an edge Plane with a window or named workspace replenishes one empty Plane beyond it. Merely navigating to an unused boundary does not create an unlimited stack of empty Planes.
+- **Overview support:** Plane navigation remains available while the Overview is open.
+- **Monitor-aware layout:** Plane stacks belong to their monitor and participate in workspace restoration when outputs disconnect and reconnect.
 
-The baseline implementation passed automated checks and a broad manual regression pass in a nested **Winit** session on NixOS. The host's normal niri installation was left unchanged. The shared vertical-position and single-empty-boundary behavior described above are newer changes; their full regression suite is pending.
+### Local validation
 
-Baseline automated checks that passed:
+The latest full local validation reported for this development branch completed successfully on NixOS:
 
 - `cargo fmt --check`
 - `cargo test layout::plane::tests`
-- `cargo test layout::tests` — 153 passed
-- `cargo test -p niri-ipc workspace_deserializes_legacy_payload_without_plane_metadata` — 1 passed
-- `cargo clippy --all-targets -- -D warnings`
+- `cargo test layout::tests` — 159 tests passed
+- `cargo test -p niri-ipc workspace_des` — 1 test passed
+- `cargo clippy --all-targets -- -A clippy::large_unopt_stack_frames`
 - `cargo build --release`
 
-Earlier manual checks in the nested Winit session covered:
+These are developer-reported local results, not a claim that GitHub Actions has already completed on this independent repository. Hardware coverage is still being expanded. In particular, real multi-monitor hotplug and disconnect/reconnect behavior need further physical-device validation.
 
-- Creating, navigating between, and removing an empty Plane.
-- Independent workspace lists and remembered selections per Plane (the previous behavior).
-- Switching Planes while Overview was open, then closing Overview and checking that the selected workspace and windows remained intact.
-- Workspace navigation, moving windows between workspaces, and setting/unsetting workspace names.
-- Tiled window launch and close, focus navigation, column movement and swapping, window movement within a column, and consume/expel operations.
-- Floating and fullscreen toggles, column and window maximization, width and height adjustments, and reset to automatic height.
-- Normal and tabbed column display.
-- `niri msg workspaces` text output and `niri msg --json workspaces`, including Plane IDs, ordering, active-Plane state, and the shared selected-workspace position.
-- Closing a window on a non-selected workspace, confirming empty-workspace cleanup, and opening a new window afterward.
+## Niri foundation video
 
-The nested Winit session was used for broad window-management regression testing. A separate physical-device session has confirmed that the development binary initializes the laptop's eDP-1 display and that Plane navigation works with the real display. The latest shared-position and single-empty-boundary changes still need to be rebuilt and tested on the physical device. The Winit backend's output `off/on` action still does not simulate physical hotplug, so **multi-monitor behavior and real monitor disconnect/reconnect remain outstanding**. The regression pass is broad but is not a claim that every niri feature or every hardware configuration has been exhaustively tested.
-
-## Video Demo
+The following video demonstrates the upstream Niri compositor. It does not show the Plane interface introduced by Niri Spatial.
 
 https://github.com/niri-wm/niri/assets/1794388/bce834b0-f205-434e-a027-b373495f9729
 
 Also check out this video from Brodie Robertson that showcases a lot of the niri functionality: [Niri Is My New Favorite Wayland Compositor](https://youtu.be/DeYx2exm04M)
 
-## Status
+## Project status
 
-Niri is stable for day-to-day use and does most things expected of a Wayland compositor.
-Many people are daily-driving niri, and are happy to help in our [Matrix channel].
+Niri Spatial is an experimental, actively developed compositor. The Plane model and its interactions are being refined alongside the inherited Niri compositor foundation. The project is independently maintained; compatibility and hardware coverage may differ from upstream Niri.
 
-Give it a try!
-Follow the instructions on the [Getting Started](https://niri-wm.github.io/niri/Getting-Started.html) page.
-Grab a desktop shell like [DankMaterialShell] or [Noctalia] (or build a more traditional setup): niri by itself is not a complete desktop environment.
-Also check out [awesome-niri], a list of niri-related links and projects.
+### Inherited compositor capabilities
 
-Here are some points you may have questions about:
+The project retains the Niri foundation's support for multi-monitor layouts, mixed DPI, fractional scaling, floating windows, Xwayland, common wlroots protocols, tablets, touchpads, and touchscreens. Niri itself is not a complete desktop environment: a bar, launcher, notification daemon, lock screen, wallpaper tool, and portal implementation are typically provided separately.
 
-- **Multi-monitor**: yes, a core part of the design from the very start. Mixed DPI works.
-- **Fractional scaling**: yes, plus all niri UI stays pixel-perfect.
-- **NVIDIA**: seems to work fine.
-- **Floating windows**: yes, starting from niri 25.01.
-- **Input devices**: niri supports tablets, touchpads, and touchscreens.
-You can map the tablet to a specific monitor, or use [OpenTabletDriver].
-We have touchpad gestures, but no touchscreen gestures yet.
-- **Wlr protocols**: yes, we have most of the important ones like layer-shell, gamma-control, screencopy.
-You can check on [wayland.app](https://wayland.app) at the bottom of each protocol's page.
-- **Performance**: while I run niri on beefy machines, I try to stay conscious of performance.
-I've seen someone use it fine on an Eee PC 900 from 2008, of all things.
-- **Xwayland**: [integrated](https://niri-wm.github.io/niri/Xwayland.html#using-xwayland-satellite) via xwayland-satellite starting from niri 25.08.
+## Niri foundation media
 
-## Media
+These resources cover the upstream Niri compositor and its development. They are not demonstrations of Niri Spatial's Plane interface.
 
-[niri: Making a Wayland compositor in Rust](https://youtu.be/Kmz8ODolnDg?list=PLRdS-n5seLRqrmWDQY4KDqtRMfIwU0U3T) · *December 2024*
+[Niri: Making a Wayland compositor in Rust](https://youtu.be/Kmz8ODolnDg?list=PLRdS-n5seLRqrmWDQY4KDqtRMfIwU0U3T) · *December 2024*
 
-My talk from the 2024 Moscow RustCon about niri, and how I do randomized property testing and profiling, and measure input latency.
-The talk is in Russian, but I prepared full English subtitles that you can find in YouTube's subtitle language selector.
+A talk about the architecture and development of the upstream Niri compositor, including randomized property testing and profiling.
 
 [An interview with Ivan, the developer behind Niri](https://www.trommelspeicher.de/podcast/special_the_developer_behind_niri) · *June 2025*
 
-An interview by a German tech podcast Das Triumvirat (in English).
-We talk about niri development and history, and my experience building and maintaining niri.
+An interview with Ivan Molodetskikh about Niri's development and history.
 
 [A tour of the niri scrolling-tiling Wayland compositor](https://lwn.net/Articles/1025866/) · *July 2025*
 
-An LWN article with a nice overview and introduction to niri.
+An overview and introduction to the upstream Niri compositor.
 
 ## Contributing
 
-If you'd like to help with niri, there are plenty of both coding- and non-coding-related ways to do so.
-See [CONTRIBUTING.md](https://github.com/niri-wm/niri/blob/main/CONTRIBUTING.md) for an overview.
+Bug reports and feature proposals specific to Planes, Z-axis navigation, workspace alignment, or Niri Spatial regressions belong in this repository's [Issues](https://github.com/niri-spatial/niri/issues). For problems that also occur in upstream Niri without the spatial changes, check the [upstream issue tracker](https://github.com/niri-wm/niri/issues).
 
-## Inspiration
+Code contributions should include focused changes, regression tests where practical, and a description of how the change was tested. See [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow.
 
-Niri is heavily inspired by [PaperWM] which implements scrollable tiling on top of GNOME Shell.
+## Niri's inspiration
+
+The upstream Niri project is heavily inspired by [PaperWM] which implements scrollable tiling on top of GNOME Shell.
 
 One of the reasons that prompted me to try writing my own compositor is being able to properly separate the monitors.
 Being a GNOME Shell extension, PaperWM has to work against Shell's global window coordinate space to prevent windows from overflowing.
@@ -144,11 +132,9 @@ Here are some other projects which implement a similar workflow:
 - Hyprland has a built-in [scrolling layout](https://wiki.hypr.land/Configuring/Scrolling-Layout/).
 - [Paneru] and [PaperWM.spoon]: scrollable tiling on top of macOS.
 
-## Contact
+## Community
 
-Our main communication channel is a Matrix chat, feel free to join and ask a question: https://matrix.to/#/#niri:matrix.org
-
-We also have a community Discord server: https://discord.gg/vT8Sfjy7sx
+For questions about the inherited Niri foundation, the upstream community is available on [Matrix](https://matrix.to/#/#niri:matrix.org) and [Discord](https://discord.gg/vT8Sfjy7sx). These are upstream Niri community spaces, not dedicated Niri Spatial support channels. For Plane-specific bugs and requests, use this repository's [Issues](https://github.com/niri-spatial/niri/issues).
 
 [PaperWM]: https://github.com/paperwm/PaperWM
 [waybar]: https://github.com/Alexays/Waybar
