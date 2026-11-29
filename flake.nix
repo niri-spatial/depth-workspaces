@@ -229,7 +229,7 @@
               # This should only be set with `CARGO_BUILD_RUSTFLAGS="$CARGO_BUILD_RUSTFLAGS -C your-flags"`
               CARGO_BUILD_RUSTFLAGS = niri.RUSTFLAGS;
             };
-          }
+          };
         }
       );
 
