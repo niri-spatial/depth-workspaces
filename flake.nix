@@ -158,7 +158,7 @@
 
           meta = {
             description = "Spatially extended scrollable-tiling Wayland compositor";
-            homepage = "https://github.com/niri-spatial/niri";
+            homepage = "https://github.com/niri-spatial/depth-workspaces";
             license = lib.licenses.gpl3Only;
             mainProgram = "niri";
             platforms = lib.platforms.linux;
