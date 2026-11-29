@@ -27,7 +27,7 @@
           cairo,
           dbus,
           libGL,
-          libdisplay-info,
+          libdisplay-info_0_3,
           libinput,
           seatd,
           libxkbcommon,
@@ -59,6 +59,7 @@
               ./src
               ./Cargo.toml
               ./Cargo.lock
+              ./build.rs
             ];
           };
 
@@ -87,7 +88,7 @@
               cairo
               dbus
               libGL
-              libdisplay-info
+              libdisplay-info_0_3
               libinput
               seatd
               libxkbcommon
@@ -228,7 +229,7 @@
               # This should only be set with `CARGO_BUILD_RUSTFLAGS="$CARGO_BUILD_RUSTFLAGS -C your-flags"`
               CARGO_BUILD_RUSTFLAGS = niri.RUSTFLAGS;
             };
-          };
+          }
         }
       );
 
@@ -245,8 +246,8 @@
           # NOTE: This is for development purposes only
           #
           # It is primarily to help with quickly iterating on
-          # changes made to the above expression - though it is
-          # also not stripped in order to better debug niri itself
+          # changes made to the above expression - though it is also not stripped
+          # in order to better debug niri itself
           niri-debug = niri.overrideAttrs (
             newAttrs: oldAttrs: {
               pname = oldAttrs.pname + "-debug";
