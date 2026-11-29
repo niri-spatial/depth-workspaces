@@ -4,7 +4,7 @@ description: "want fullscreen: A2\nset parent: B1\nconfig:\noutput \"headless-2\
 expression: snapshot
 ---
 final monitor: headless-2
-final workspace: 0 (ws-2)
+final workspace: 2 (ws-2)
 
 initial configure:
 size: 1920 × 1080, bounds: 1900 × 1060, states: [Fullscreen]
