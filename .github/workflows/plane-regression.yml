@@ -1,0 +1,18 @@
+name: Workspace plane regression
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  plane-regression:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Test empty workspace plane removal
+        run: |
+          rustc --edition=2021 --test tests/plane_382664c757002661.rs -o "$RUNNER_TEMP/plane-tests"
+          "$RUNNER_TEMP/plane-tests"
