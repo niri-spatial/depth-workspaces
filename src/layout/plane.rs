@@ -592,7 +592,7 @@ impl<T> WorkspacePlanes<T> {
         let original_active_plane_idx = self.active_plane_idx;
         let mut retained = Vec::new();
         let mut extracted = Vec::new();
-        let mut retained_active_plane_idx = None;
+        let mut retained_active_plane_idx = 0;
         let mut extracted_active_plane_idx = None;
 
         for (plane_idx, plane) in self.planes.drain(..).enumerate() {
@@ -649,13 +649,14 @@ impl<T> WorkspacePlanes<T> {
                 });
             }
 
+            // This slot holds the active plane or its next surviving neighbor.
+            if plane_idx == original_active_plane_idx {
+                retained_active_plane_idx = retained.len();
+            }
+
             if !remaining.is_empty() {
                 let active_idx = remaining_active_idx
                     .unwrap_or_else(|| active_workspace_idx.min(remaining.len() - 1));
-
-                if plane_idx == original_active_plane_idx {
-                    retained_active_plane_idx = Some(retained.len());
-                }
 
                 retained.push(WorkspacePlane {
                     id,
@@ -666,8 +667,7 @@ impl<T> WorkspacePlanes<T> {
         }
 
         self.planes = retained;
-        self.active_plane_idx = retained_active_plane_idx
-            .unwrap_or_else(|| original_active_plane_idx.min(self.planes.len().saturating_sub(1)));
+        self.active_plane_idx = retained_active_plane_idx.min(self.planes.len().saturating_sub(1));
 
         let extracted_active_plane_idx = extracted_active_plane_idx
             .unwrap_or_else(|| original_active_plane_idx.min(extracted.len().saturating_sub(1)));
